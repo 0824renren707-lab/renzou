@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>RENZOU - タップで稼いで3Dの家に置けるAmazon風ストア</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:sans-serif;background:#eaeded;color:#0f1111}
+    .hidden{display:none!important}
+    header{background:#131921;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+    .brand{font-size:22px;font-weight:900;color:#ff9900;display:flex;align-items:center;gap:8px}
+    .brand small{font-size:11px;color:#fff;background:#232f3e;padding:2px 7px;border-radius:4px}
+    .h-stats,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .pill{background:#232f3e;border:1px solid #3a4553;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:800}
+    .pill.pts{color:#ffd814}
+    .btn{border:0;border-radius:8px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer;background:#37475a;color:#fff}
+    .btn.primary{background:#ffd814;color:#0f1111}
+    .btn.orange{background:#ff9900;color:#0f1111}
+    .btn.active{outline:2px solid #38bdf8}
+    .wrap{max-width:1240px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+    .panel{background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:14px}
+    .tap-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#232f3e,#131921);color:#fff;border-radius:12px;padding:16px}
+    .tap-btn{border:0;border-radius:16px;padding:16px 26px;font-size:18px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#ffe875,#f0b800);color:#0f1111;box-shadow:0 6px 0 #b88600}
+    .tap-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b88600}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+    .card{border:1px solid #d5d9d9;border-radius:10px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+    .thumb{height:110px;border-radius:8px;background:#f7fafa;display:flex;align-items:center;justify-content:center;font-size:46px;border:1px solid #e3e6e6}
+    .price{font-size:18px;font-weight:900;color:#b12704}
+    .two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+    @media (max-width:860px){.two-col{grid-template-columns:1fr}}
+    #house3dWrap{position:relative;width:100%;height:460px;border-radius:12px;overflow:hidden;background:#0f172a;border:2px solid #232f3e;touch-action:none}
+    .inv-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .rank-list{display:flex;flex-direction:column;gap:6px}
+    .rank-item{display:flex;justify-content:space-between;padding:8px 10px;background:#f7fafa;border:1px solid #d5d9d9;border-radius:8px;font-size:13px;font-weight:700}
+    .inp,.sel{border:1px solid #888c8c;border-radius:8px;padding:8px 10px;font-size:14px}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
+    .modal-card{background:#fff;border-radius:12px;padding:18px;width:min(440px,100%);display:flex;flex-direction:column;gap:10px}
+    .sync-dot{font-size:12px;color:#93c5fd;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">RENZOU <small>3Dハウス＆ストア</small></div>
+    <div class="h-stats">
+      <div class="pill">👤 <span id="userLabel">ren</span></div>
+      <div class="pill pts">🪙 <span id="pointsLabel">0</span> pt</div>
+      <span class="sync-dot" id="syncStatus">ローカル保存</span>
+      <button class="btn orange" id="openSellerBtn" type="button">👑 商品を出す</button>
+      <button class="btn" id="switchUserBtn" type="button">名前変更</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="tap-box">
+      <div>
+        <div style="font-size:13px;color:#ffd814;font-weight:800">タップしてポイント稼ぎ</div>
+        <div style="font-size:20px;font-weight:900">1タップ = +<span id="tapPowerLabel">25</span> pt</div>
+        <div style="font-size:12px;color:#cbd5e1">稼いだポイントで商品を買って、一軒家かマンションの3D部屋に置こう！</div>
+      </div>
+      <div class="row">
+        <button class="tap-btn" id="tapBtn" type="button">🪙 タップして稼ぐ！</button>
+        <button class="btn primary" id="upgradeTapBtn" type="button">タップ強化 (100pt)</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0;font-size:18px">🛒 RENZOU ショップ（出品者アイテム）</h2>
+        <div class="row">
+          <button class="btn active" data-cat="all" type="button">すべて</button>
+          <button class="btn" data-cat="furniture" type="button">家具</button>
+          <button class="btn" data-cat="electronics" type="button">家電・PC</button>
+          <button class="btn" data-cat="decor" type="button">雑貨</button>
+        </div>
+      </div>
+      <div id="shopGrid" class="grid"></div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0;font-size:18px">🏠 3Dルーム配置</h2>
+          <div class="row">
+            <button class="btn primary active" id="houseModeBtn" type="button">🏡 一軒家</button>
+            <button class="btn" id="mansionModeBtn" type="button">🏢 マンション</button>
+            <button class="btn" id="resetCamBtn" type="button">視点リセット</button>
+          </div>
+        </div>
+        <div id="house3dWrap"></div>
+        <div class="row" style="margin-top:8px;justify-content:space-between">
+          <span style="font-size:12px;color:#475569">左ドラッグで家具を移動 / 右ドラッグで回転 / クリックで選択して R で回転</span>
+          <button class="btn" id="removeSelectedBtn" type="button">選択中の家具をしまう</button>
+        </div>
+        <div style="margin-top:10px;font-size:13px;font-weight:800">買ったアイテム（クリックで3D配置）</div>
+        <div id="inventoryList" class="inv-list"></div>
+      </div>
+
+      <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <h2 style="margin:0 0 8px;font-size:17px">👑 一番高い物を買った人ランキング</h2>
+          <div id="highestRank" class="rank-list"></div>
+        </div>
+        <div>
+          <h2 style="margin:0 0 8px;font-size:17px">💰 一番ポイントを持ってる人ランキング</h2>
+          <div id="richRank" class="rank-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="sellerModal" class="modal hidden">
+    <div class="modal-card">
+      <h3 style="margin:0">👑 出品者：新しい商品を出す</h3>
+      <input id="itemNameInp" class="inp" placeholder="商品名（例：超高級ゲーミングPC）" />
+      <input id="itemPriceInp" class="inp" type="number" min="1" value="1500" placeholder="価格 (pt)" />
+      <select id="itemCatSel" class="sel">
+        <option value="furniture">家具</option>
+        <option value="electronics">家電・PC</option>
+        <option value="decor">雑貨</option>
+      </select>
+      <input id="itemEmojiInp" class="inp" value="🛋️" maxlength="4" placeholder="絵文字" />
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn" id="closeSellerBtn" type="button">キャンセル</button>
+        <button class="btn primary" id="addItemBtn" type="button">出品する</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.169.0';
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://akhkfrsxjnjhquvssylb.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_n3PZW3oH6eGwu5vVRiGk8g_cgxnF7Al';
+    const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const OWNER_KEY = 'ren-only-device-8829';
+    const LOCK_FLAG = 'cn_owner_unlocked_v1';
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('owner') === OWNER_KEY) localStorage.setItem(LOCK_FLAG, 'yes');
+    const isAdmin = localStorage.getItem(LOCK_FLAG) === 'yes';
+
+    const STORAGE_KEY = 'renzou_state_v1';
+    const DEFAULT_ITEMS = [
+      { id: 'sofa', name: 'ふかふかソファ', price: 200, cat: 'furniture', emoji: '🛋️', size: [2.2, 0.9, 1.0], color: 0x3b82f6 },
+      { id: 'bed', name: 'キングベッド', price: 600, cat: 'furniture', emoji: '🛏️', size: [2.4, 0.7, 2.0], color: 0xf8fafc },
+      { id: 'pc', name: 'ゲーミングPCデスク', price: 1200, cat: 'electronics', emoji: '🖥️', size: [1.8, 1.1, 0.9], color: 0x111827 },
+      { id: 'tv', name: '85インチ有機ELテレビ', price: 2500, cat: 'electronics', emoji: '📺', size: [2.3, 1.2, 0.25], color: 0x0f172a },
+      { id: 'plant', name: '観葉植物', price: 150, cat: 'decor', emoji: '🪴', size: [0.7, 1.4, 0.7], color: 0x16a34a },
+      { id: 'gold', name: '純金トロフィー', price: 9999, cat: 'decor', emoji: '🏆', size: [0.8, 1.3, 0.8], color: 0xfacc15 }
+    ];
+
+    const state = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (s) return s;
+      } catch {}
+      return {
+        user: isAdmin ? 'ren' : 'ゲスト',
+        points: isAdmin ? 999999 : 500,
+        highestPurchaseAmount: 0,
+        tapPower: 25,
+        houseType: 'house',
+        items: DEFAULT_ITEMS,
+        inventory: ['sofa'],
+        highestPurchase: { ren: 2500, sakura: 800, kaito: 450 },
+        leaderboardPoints: { ren: 4200, sakura: 1200, kaito: 750 },
+        placed: {
+          house: [{ itemId: 'sofa', x: 0, z: 0, rot: 0 }],
+          mansion: [{ itemId: 'sofa', x: 0, z: 0, rot: 0 }]
+        }
+      };
+    })();
+
+    let currentCat = 'all';
+    const saveLocal = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    async function syncFromSupabase() {
+      try {
+        const [{ data: items }, { data: players }] = await Promise.all([
+          sb.from('renzou_items').select('*').order('created_at', { ascending: false }),
+          sb.from('renzou_players').select('*')
+        ]);
+        if (items && items.length) {
+          const map = new Map(DEFAULT_ITEMS.map(i => [i.id, i]));
+          items.forEach(row => {
+            const base = map.get(row.id) || { size: [1.3, 1.1, 1.1], color: 0xa855f7 };
+            map.set(row.id, { ...base, id: row.id, name: row.name, price: Number(row.price) || 100, cat: row.cat || 'furniture', emoji: row.emoji || '📦' });
+          });
+          state.items = [...map.values()];
+        }
+        if (players && players.length) {
+          const hp = {}, lp = {};
+          players.forEach(p => {
+            hp[p.username] = Number(p.highest_purchase) || 0;
+            lp[p.username] = Number(p.points) || 0;
+            if (p.username === state.user) {
+              state.highestPurchaseAmount = Number(p.highest_purchase) || 0;
+              if (!isAdmin) state.points = Number(p.points) || state.points;
+              if (p.inventory) state.inventory = p.inventory;
+              if (p.placed) state.placed = p.placed;
+            }
+          });
+          state.highestPurchase = { ...state.highestPurchase, ...hp };
+          state.leaderboardPoints = { ...state.leaderboardPoints, ...lp };
+        }
+        document.getElementById('syncStatus').textContent = 'Supabase同期OK';
+        saveLocal();
+        rebuildFurniture();
+        renderAll();
+      } catch {
+        document.getElementById('syncStatus').textContent = 'ローカル保存';
+      }
+    }
+
+    async function pushPlayerSupabase() {
+      try {
+        await sb.from('renzou_players').upsert({
+          username: state.user,
+          points: state.points,
+          highest_purchase: state.highestPurchaseAmount,
+          tap_power: state.tapPower,
+          house_type: state.houseType,
+          inventory: state.inventory,
+          placed: state.placed,
+          updated_at: new Date().toISOString()
+        });
+      } catch {}
+    }
+
+    // --- Three.js 3Dルーム ---
+    const wrap = document.getElementById('house3dWrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0f172a);
+    const camera = new THREE.PerspectiveCamera(50, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.shadowMap.enabled = true;
+    wrap.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const dir = new THREE.DirectionalLight(0xfff7ed, 1.2);
+    dir.position.set(6, 10, 7);
+    dir.castShadow = true;
+    scene.add(dir);
+
+    const roomGroup = new THREE.Group();
+    const furnitureGroup = new THREE.Group();
+    scene.add(roomGroup, furnitureGroup);
+
+    function buildRoom(type) {
+      roomGroup.clear();
+      const isHouse = type === 'house';
+      const floor = new THREE.Mesh(
+        new THREE.BoxGeometry(10, 0.3, 10),
+        new THREE.MeshStandardMaterial({ color: isHouse ? 0x8b5a2b : 0xd6d3d1, roughness: 0.7 })
+      );
+      floor.position.y = -0.15;
+      floor.receiveShadow = true;
+      roomGroup.add(floor);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: isHouse ? 0xfef3c7 : 0xe2e8f0 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(10, 3.4, 0.25), wallMat);
+      backWall.position.set(0, 1.7, -5);
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.4, 10), wallMat);
+      leftWall.position.set(-5, 1.7, 0);
+      roomGroup.add(backWall, leftWall);
+
+      if (!isHouse) {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.8, 0.3), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0c4a6e }));
+        win.position.set(0, 1.9, -4.92);
+        roomGroup.add(win);
+      } else {
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.25, 0.4), new THREE.MeshStandardMaterial({ color: 0x78350f }));
+        beam.position.set(0, 3.35, -4.85);
+        roomGroup.add(beam);
+      }
+      rebuildFurniture();
+    }
+
+    let selectedMesh = null;
+    function rebuildFurniture() {
+      furnitureGroup.clear();
+      selectedMesh = null;
+      const list = (state.placed && state.placed[state.houseType]) || [];
+      list.forEach((p, idx) => {
+        const item = state.items.find(i => i.id === p.itemId) || DEFAULT_ITEMS[0];
+        const [w, h, d] = item.size || [1.2, 1, 1];
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(w, h, d),
+          new THREE.MeshStandardMaterial({ color: item.color || 0x60a5fa, roughness: 0.45 })
+        );
+        mesh.position.set(p.x, h / 2, p.z);
+        mesh.rotation.y = p.rot || 0;
+        mesh.castShadow = true;
+        mesh.userData = { index: idx };
+        furnitureGroup.add(mesh);
+      });
+    }
+
+    let camAngle = 0.7, camDist = 11.5, camHeight = 7.2;
+    function updateCamera() {
+      camera.position.set(Math.sin(camAngle) * camDist, camHeight, Math.cos(camAngle) * camDist);
+      camera.lookAt(0, 0.8, 0);
+    }
+    updateCamera();
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let draggingMesh = null, orbiting = false, lastX = 0, lastY = 0;
+
+    renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(furnitureGroup.children, false);
+      if (e.button === 0 && hits.length) {
+        draggingMesh = hits[0].object;
+        selectedMesh = draggingMesh;
+      } else {
+        orbiting = true;
+      }
+      lastX = e.clientX; lastY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      if (draggingMesh) {
+        const idx = draggingMesh.userData.index;
+        const p = state.placed[state.houseType][idx];
+        p.x = Math.max(-4, Math.min(4, p.x + dx * 0.03));
+        p.z = Math.max(-4, Math.min(4, p.z + dy * 0.03));
+        draggingMesh.position.x = p.x;
+        draggingMesh.position.z = p.z;
+      } else if (orbiting) {
+        camAngle -= dx * 0.01;
+        camHeight = Math.max(2.5, Math.min(12, camHeight + dy * 0.04));
+        updateCamera();
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (draggingMesh) { saveLocal(); pushPlayerSupabase(); }
+      draggingMesh = null; orbiting = false;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'r' && selectedMesh) {
+        const idx = selectedMesh.userData.index;
+        const p = state.placed[state.houseType][idx];
+        p.rot = (p.rot || 0) + Math.PI / 2;
+        selectedMesh.rotation.y = p.rot;
+        saveLocal();
+        pushPlayerSupabase();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (!wrap.clientWidth || !wrap.clientHeight) return;
+      camera.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+    (function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    })();
+
+    // --- UI描画 ---
+    function renderAll() {
+      document.getElementById('userLabel').textContent = state.user;
+      document.getElementById('pointsLabel').textContent = isAdmin ? '∞' : state.points.toLocaleString();
+      document.getElementById('tapPowerLabel').textContent = state.tapPower;
+      state.leaderboardPoints[state.user] = state.points;
+
+      const upgradeCost = state.tapPower * 4;
+      document.getElementById('upgradeTapBtn').textContent = `タップ強化 (${upgradeCost}pt)`;
+
+      const grid = document.getElementById('shopGrid');
+      const filtered = state.items.filter(i => currentCat === 'all' || i.cat === currentCat);
+      grid.innerHTML = filtered.map(item => {
+        const owned = state.inventory.includes(item.id);
+        return `<div class="card">
+          <div class="thumb">${item.emoji}</div>
+          <div style="font-weight:800">${item.name}</div>
+          <div class="price">${item.price.toLocaleString()} pt</div>
+          <button class="btn primary" data-buy="${item.id}">${owned ? 'もう1つ買う' : '購入する'}</button>
+        </div>`;
+      }).join('');
+
+      document.getElementById('inventoryList').innerHTML = state.inventory.map(id => {
+        const item = state.items.find(i => i.id === id);
+        return item ? `<button class="btn" data-place="${item.id}" type="button">${item.emoji} ${item.name} を置く</button>` : '';
+      }).join('');
+
+      const renderRank = (elId, obj) => {
+        const rows = Object.entries(obj).sort((a, b) => b[1] - a[1]);
+        document.getElementById(elId).innerHTML = rows.map(([name, val], i) =>
+          `<div class="rank-item"><span>#${i + 1} ${name}</span><span>${Number(val).toLocaleString()} pt</span></div>`
+        ).join('');
+      };
+      renderRank('highestRank', state.highestPurchase);
+      renderRank('richRank', state.leaderboardPoints);
+
+      document.getElementById('houseModeBtn').classList.toggle('active', state.houseType === 'house');
+      document.getElementById('mansionModeBtn').classList.toggle('active', state.houseType === 'mansion');
+      saveLocal();
+    }
+
+    document.getElementById('tapBtn').onclick = () => { state.points += state.tapPower; renderAll(); pushPlayerSupabase(); };
+    document.getElementById('upgradeTapBtn').onclick = () => {
+      const cost = state.tapPower * 4;
+      if (!isAdmin && state.points < cost) return alert('ポイントが足りないよ！');
+      if (!isAdmin) state.points -= cost;
+      state.tapPower += 25;
+      renderAll();
+      pushPlayerSupabase();
+    };
+
+    document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+      document.querySelectorAll('[data-cat]').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentCat = b.dataset.cat;
+      renderAll();
+    });
+
+    document.getElementById('shopGrid').onclick = (e) => {
+      const btn = e.target.closest('button[data-buy]');
+      if (!btn) return;
+      const item = state.items.find(i => i.id === btn.dataset.buy);
+      if (!item) return;
+      if (!isAdmin && state.points < item.price) return alert('ポイントが足りないよ！');
+      if (!isAdmin) state.points -= item.price;
+      if (!state.inventory.includes(item.id)) state.inventory.push(item.id);
+      state.highestPurchaseAmount = Math.max(state.highestPurchaseAmount || 0, item.price);
+      state.highestPurchase[state.user] = state.highestPurchaseAmount;
+      state.placed[state.houseType].push({ itemId: item.id, x: 0, z: 0, rot: 0 });
+      rebuildFurniture();
+      renderAll();
+      pushPlayerSupabase();
+    };
+
+    document.getElementById('inventoryList').onclick = (e) => {
+      const btn = e.target.closest('button[data-place]');
+      if (!btn) return;
+      state.placed[state.houseType].push({ itemId: btn.dataset.place, x: 0, z: 0, rot: 0 });
+      rebuildFurniture();
+      saveLocal();
+      pushPlayerSupabase();
+    };
+
+    document.getElementById('removeSelectedBtn').onclick = () => {
+      if (!selectedMesh) return;
+      state.placed[state.houseType].splice(selectedMesh.userData.index, 1);
+      rebuildFurniture();
+      saveLocal();
+      pushPlayerSupabase();
+    };
+
+    document.getElementById('houseModeBtn').onclick = () => { state.houseType = 'house'; buildRoom('house'); renderAll(); pushPlayerSupabase(); };
+    document.getElementById('mansionModeBtn').onclick = () => { state.houseType = 'mansion'; buildRoom('mansion'); renderAll(); pushPlayerSupabase(); };
+    document.getElementById('resetCamBtn').onclick = () => { camAngle = 0.7; camDist = 11.5; camHeight = 7.2; updateCamera(); };
+
+    document.getElementById('switchUserBtn').onclick = () => {
+      const n = prompt('ユーザー名を入力', state.user);
+      if (n && n.trim()) { state.user = n.trim(); renderAll(); syncFromSupabase(); }
+    };
+
+    const modal = document.getElementById('sellerModal');
+    document.getElementById('openSellerBtn').onclick = () => modal.classList.remove('hidden');
+    document.getElementById('closeSellerBtn').onclick = () => modal.classList.add('hidden');
+    document.getElementById('addItemBtn').onclick = async () => {
+      const name = document.getElementById('itemNameInp').value.trim();
+      const price = Math.max(1, Number(document.getElementById('itemPriceInp').value) || 100);
+      const cat = document.getElementById('itemCatSel').value;
+      const emoji = document.getElementById('itemEmojiInp').value.trim() || '📦';
+      if (!name) return;
+      const newItem = { id: 'custom_' + Date.now(), name, price, cat, emoji, seller: state.user, size: [1.3, 1.1, 1.1], color: 0xa855f7 };
+      state.items.unshift(newItem);
+      modal.classList.add('hidden');
+      document.getElementById('itemNameInp').value = '';
+      renderAll();
+      try {
+        await sb.from('renzou_items').upsert({ id: newItem.id, name, price, cat, emoji, seller: state.user });
+      } catch {}
+    };
+
+    buildRoom(state.houseType);
+    renderAll();
+    syncFromSupabase();
+    setInterval(syncFromSupabase, 8000);
+  </script>
+</body>
+</html>
