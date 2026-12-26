@@ -6,68 +6,63 @@
   <title>RENZOU</title>
   <style>
     *{box-sizing:border-box}
-    html,body{margin:0;height:100%;font-family:sans-serif;background:#eaeded;color:#0f1111}
+    html,body{margin:0;min-height:100%;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#0b1017;color:#e6edf3}
     .hidden{display:none!important}
-    header{background:#131921;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
-    .brand{font-size:24px;font-weight:900;color:#ff9900;letter-spacing:1px}
+    header{background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.18);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+    .brand{font-size:22px;font-weight:900;letter-spacing:.14em;color:#f8fafc}
     .h-stats,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .pill{background:#232f3e;border:1px solid #3a4553;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:800}
-    .pill.pts{color:#ffd814}
-    .btn{border:0;border-radius:8px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer;background:#37475a;color:#fff}
-    .btn.primary{background:#ffd814;color:#0f1111}
-    .btn.orange{background:#ff9900;color:#0f1111}
-    .btn.active{outline:2px solid #38bdf8}
-    .wrap{max-width:1240px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:14px}
-    .panel{background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:14px}
-    .tap-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#232f3e,#131921);color:#fff;border-radius:12px;padding:16px}
-    .tap-btn{border:0;border-radius:16px;padding:16px 26px;font-size:18px;font-weight:900;cursor:pointer;background:linear-gradient(180deg,#ffe875,#f0b800);color:#0f1111;box-shadow:0 6px 0 #b88600}
-    .tap-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b88600}
+    .pill{background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.25);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+    .pill.pts{color:#fbbf24}
+    .btn{border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;background:#1e293b;color:#f8fafc;transition:.15s}
+    .btn:hover{background:#334155}
+    .btn.primary{background:#f59e0b;color:#0b1017;border-color:transparent}
+    .btn.active{outline:2px solid #38bdf8;background:#0f2942}
+    .wrap{max-width:1320px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+    .panel{background:linear-gradient(180deg,rgba(20,29,43,.96),rgba(13,19,29,.96));border:1px solid rgba(148,163,184,.16);border-radius:16px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .hero-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .tap-btn{border:0;border-radius:14px;padding:14px 22px;font-size:15px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#fbbf24,#ea580c);color:#0b1017;box-shadow:0 10px 24px rgba(234,88,12,.28)}
+    .tap-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-    .card{border:1px solid #d5d9d9;border-radius:10px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:8px}
-    .thumb{height:105px;border-radius:8px;background:#f7fafa;display:flex;align-items:center;justify-content:center;font-size:44px;border:1px solid #e3e6e6}
-    .price{font-size:18px;font-weight:900;color:#b12704}
-    .two-col{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
-    @media (max-width:860px){.two-col{grid-template-columns:1fr}}
-    #house3dWrap{position:relative;width:100%;height:420px;border-radius:12px;overflow:hidden;background:#0f172a;border:2px solid #232f3e;touch-action:none}
-    .inv-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-    .inp,.sel{border:1px solid #888c8c;border-radius:8px;padding:8px 10px;font-size:14px}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100}
-    .modal-card{background:#fff;border-radius:12px;padding:18px;width:min(440px,100%);display:flex;flex-direction:column;gap:10px}
-    .sync-dot{font-size:12px;color:#93c5fd;font-weight:700}
-    .chat-log{height:150px;overflow:auto;border:1px solid #d5d9d9;border-radius:8px;padding:8px;background:#f8fafc;display:flex;flex-direction:column;gap:6px;font-size:13px}
-    .chat-msg{background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:5px 8px}
-    #drawCanvas{width:100%;height:190px;background:#fff;border:2px solid #cbd5e1;border-radius:8px;touch-action:none;cursor:crosshair}
-    .color-dot{width:22px;height:22px;border-radius:999px;border:2px solid #94a3b8;cursor:pointer;padding:0}
-    .timer-display{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;color:#131921}
+    .card{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .thumb{height:92px;border-radius:10px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.12),rgba(15,23,42,.9));display:flex;align-items:center;justify-content:center;font-size:40px}
+    .price{font-size:16px;font-weight:800;color:#fbbf24}
+    .two-col{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}
+    @media (max-width:920px){.two-col{grid-template-columns:1fr}}
+    #house3dWrap{position:relative;width:100%;height:520px;border-radius:14px;overflow:hidden;background:#070b12;border:1px solid rgba(148,163,184,.22);touch-action:none}
+    .inv-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .inp,.sel{border:1px solid rgba(148,163,184,.3);background:#0f172a;color:#f8fafc;border-radius:10px;padding:9px 11px;font-size:14px}
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:100}
+    .modal-card{background:#0f172a;border:1px solid rgba(148,163,184,.25);border-radius:16px;padding:20px;width:min(440px,100%);display:flex;flex-direction:column;gap:12px}
+    .muted{font-size:12px;color:#94a3b8}
+    .timer-display{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;color:#f8fafc}
   </style>
 </head>
 <body>
   <header>
     <div class="brand">RENZOU</div>
     <div class="h-stats">
-      <div class="pill">👤 <span id="userLabel">ren</span></div>
+      <div class="pill">👤 <span id="userLabel">ゲスト</span></div>
       <div class="pill pts">🪙 <span id="pointsLabel">0</span> pt</div>
-      <span class="sync-dot" id="syncStatus">ローカル保存</span>
-      <button class="btn orange" id="openSellerBtn" type="button">👑 商品を出す</button>
+      <span class="muted" id="syncStatus">待機中</span>
+      <button class="btn primary hidden" id="openSellerBtn" type="button">商品を追加</button>
       <button class="btn" id="switchUserBtn" type="button">名前変更</button>
     </div>
   </header>
 
   <div class="wrap">
-    <section class="tap-box">
+    <section class="panel hero-bar">
       <div>
-        <div style="font-size:20px;font-weight:900">1タップ = +<span id="tapPowerLabel">25</span> pt</div>
-        <div style="font-size:12px;color:#cbd5e1">稼いだポイントで商品を買って、3Dの部屋に置こう</div>
+        <div style="font-size:17px;font-weight:800">リアル空間インテリア＆ストア</div>
+        <div class="muted" id="coinPolicyText">ポイント付与・無限化はUbuntu管理側のみ実行可能</div>
       </div>
       <div class="row">
-        <button class="tap-btn" id="tapBtn" type="button">🪙 タップして稼ぐ！</button>
-        <button class="btn primary" id="upgradeTapBtn" type="button">タップ強化 (100pt)</button>
+        <button class="tap-btn" id="tapBtn" type="button">タップ（Ubuntu側で有効化）</button>
       </div>
     </section>
 
     <section class="panel">
-      <div class="row" style="justify-content:space-between;margin-bottom:10px">
-        <h2 style="margin:0;font-size:18px">🛒 ショップ</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0;font-size:17px">ストア</h2>
         <div class="row">
           <button class="btn active" data-cat="all" type="button">すべて</button>
           <button class="btn" data-cat="furniture" type="button">家具</button>
@@ -80,54 +75,28 @@
 
     <section class="two-col">
       <div class="panel">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <h2 style="margin:0;font-size:18px">🏠 3Dルーム</h2>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px">
+          <h2 style="margin:0;font-size:17px">3Dルーム</h2>
           <div class="row">
-            <button class="btn primary active" id="houseModeBtn" type="button">🏡 一軒家</button>
-            <button class="btn" id="mansionModeBtn" type="button">🏢 マンション</button>
+            <button class="btn primary active" id="houseModeBtn" type="button">一軒家</button>
+            <button class="btn" id="mansionModeBtn" type="button">マンション</button>
             <button class="btn" id="resetCamBtn" type="button">視点リセット</button>
           </div>
         </div>
         <div id="house3dWrap"></div>
-        <div class="row" style="margin-top:8px;justify-content:space-between">
-          <span style="font-size:12px;color:#475569">左ドラッグで移動 / 右ドラッグで視点回転 / Rで家具回転</span>
-          <button class="btn" id="removeSelectedBtn" type="button">選択中の家具をしまう</button>
+        <div class="row" style="margin-top:10px;justify-content:space-between">
+          <span class="muted">左ドラッグ：家具移動 / 右ドラッグ：視点回転 / R：90度回転</span>
+          <button class="btn" id="removeSelectedBtn" type="button">選択中をしまう</button>
         </div>
-        <div style="margin-top:10px;font-size:13px;font-weight:800">買ったアイテム</div>
+        <div style="margin-top:12px;font-size:13px;font-weight:700">所持アイテム</div>
         <div id="inventoryList" class="inv-list"></div>
       </div>
 
-      <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+      <div class="panel" style="display:flex;flex-direction:column;gap:16px">
         <div>
-          <h2 style="margin:0 0 8px;font-size:16px">💬 ミニチャット</h2>
-          <div id="chatLog" class="chat-log"></div>
-          <div class="row" style="margin-top:6px">
-            <input id="chatInp" class="inp" style="flex:1" placeholder="メッセージを書く..." />
-            <button class="btn primary" id="chatSendBtn" type="button">送信</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="row" style="justify-content:space-between;margin-bottom:6px">
-            <h2 style="margin:0;font-size:16px">🎨 絵キャンバス</h2>
-            <div class="row">
-              <button class="color-dot" data-color="#111827" style="background:#111827" type="button"></button>
-              <button class="color-dot" data-color="#ef4444" style="background:#ef4444" type="button"></button>
-              <button class="color-dot" data-color="#2563eb" style="background:#2563eb" type="button"></button>
-              <button class="color-dot" data-color="#16a34a" style="background:#16a34a" type="button"></button>
-              <button class="color-dot" data-color="#a855f7" style="background:#a855f7" type="button"></button>
-              <button class="btn" id="clearCanvasBtn" type="button">消す</button>
-            </div>
-          </div>
-          <canvas id="drawCanvas" width="420" height="190"></canvas>
-        </div>
-
-        <div class="row" style="justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:10px">
-          <div>
-            <div style="font-size:12px;font-weight:800;color:#475569">⏰ タイマー</div>
-            <div id="timerDisplay" class="timer-display">03:00</div>
-          </div>
-          <div class="row">
+          <div class="muted">タイマー</div>
+          <div id="timerDisplay" class="timer-display">03:00</div>
+          <div class="row" style="margin-top:8px">
             <button class="btn" data-t="60" type="button">1分</button>
             <button class="btn" data-t="180" type="button">3分</button>
             <button class="btn" data-t="600" type="button">10分</button>
@@ -135,11 +104,11 @@
           </div>
         </div>
 
-        <div style="border-top:1px solid #e2e8f0;padding-top:10px">
-          <div style="font-size:13px;font-weight:800;margin-bottom:6px">🗳️ 今日の投票：次の部屋テーマは？</div>
+        <div style="border-top:1px solid rgba(148,163,184,.16);padding-top:14px">
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px">投票：次の部屋テーマ</div>
           <div class="row">
-            <button class="btn" data-vote="gaming" type="button">🎮 ゲーミング (<span id="voteGaming">0</span>)</button>
-            <button class="btn" data-vote="cafe" type="button">☕ カフェ (<span id="voteCafe">0</span>)</button>
+            <button class="btn" data-vote="gaming" type="button">ゲーミング (<span id="voteGaming">0</span>)</button>
+            <button class="btn" data-vote="cafe" type="button">カフェ (<span id="voteCafe">0</span>)</button>
           </div>
         </div>
       </div>
@@ -148,7 +117,7 @@
 
   <div id="sellerModal" class="modal hidden">
     <div class="modal-card">
-      <h3 style="margin:0">👑 新しい商品を出す</h3>
+      <h3 style="margin:0">商品を追加</h3>
       <input id="itemNameInp" class="inp" placeholder="商品名" />
       <input id="itemPriceInp" class="inp" type="number" min="1" value="1500" placeholder="価格 (pt)" />
       <select id="itemCatSel" class="sel">
@@ -159,7 +128,7 @@
       <input id="itemEmojiInp" class="inp" value="🛋️" maxlength="4" placeholder="絵文字" />
       <div class="row" style="justify-content:flex-end">
         <button class="btn" id="closeSellerBtn" type="button">キャンセル</button>
-        <button class="btn primary" id="addItemBtn" type="button">出品する</button>
+        <button class="btn primary" id="addItemBtn" type="button">登録</button>
       </div>
     </div>
   </div>
@@ -172,20 +141,22 @@
     const SUPABASE_KEY = 'sb_publishable_n3PZW3oH6eGwu5vVRiGk8g_cgxnF7Al';
     const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const OWNER_KEY = 'ren-only-device-8829';
-    const LOCK_FLAG = 'cn_owner_unlocked_v1';
+    // Ubuntu側で発行した管理トークン（URLに ?ubuntu_admin=... で渡すか、localStorage に保存）
+    const UBUNTU_ADMIN_TOKEN = 'CHANGE_ME_UBUNTU_TOKEN';
     const qs = new URLSearchParams(location.search);
-    if (qs.get('owner') === OWNER_KEY) localStorage.setItem(LOCK_FLAG, 'yes');
-    const isAdmin = localStorage.getItem(LOCK_FLAG) === 'yes';
+    if (qs.get('ubuntu_admin') === UBUNTU_ADMIN_TOKEN) {
+      localStorage.setItem('renzou_ubuntu_admin', '1');
+    }
+    const isUbuntuAdmin = localStorage.getItem('renzou_ubuntu_admin') === '1';
 
-    const STORAGE_KEY = 'renzou_state_v2';
+    const STORAGE_KEY = 'renzou_state_v3';
     const DEFAULT_ITEMS = [
-      { id: 'sofa', name: 'ふかふかソファ', price: 200, cat: 'furniture', emoji: '🛋️', size: [2.2, 0.9, 1.0], color: 0x3b82f6 },
-      { id: 'bed', name: 'キングベッド', price: 600, cat: 'furniture', emoji: '🛏️', size: [2.4, 0.7, 2.0], color: 0xf8fafc },
-      { id: 'pc', name: 'ゲーミングPCデスク', price: 1200, cat: 'electronics', emoji: '🖥️', size: [1.8, 1.1, 0.9], color: 0x111827 },
-      { id: 'tv', name: '85インチ有機ELテレビ', price: 2500, cat: 'electronics', emoji: '📺', size: [2.3, 1.2, 0.25], color: 0x0f172a },
-      { id: 'plant', name: '観葉植物', price: 150, cat: 'decor', emoji: '🪴', size: [0.7, 1.4, 0.7], color: 0x16a34a },
-      { id: 'gold', name: '純金トロフィー', price: 9999, cat: 'decor', emoji: '🏆', size: [0.8, 1.3, 0.8], color: 0xfacc15 }
+      { id: 'sofa', name: 'ファブリックソファ', price: 200, cat: 'furniture', emoji: '🛋️', kind: 'sofa', color: 0x475569 },
+      { id: 'bed', name: 'プラットフォームベッド', price: 600, cat: 'furniture', emoji: '🛏️', kind: 'bed', color: 0xe2e8f0 },
+      { id: 'pc', name: 'ワークステーションデスク', price: 1200, cat: 'electronics', emoji: '🖥️', kind: 'desk', color: 0x1e293b },
+      { id: 'tv', name: '壁掛け大型テレビ', price: 2500, cat: 'electronics', emoji: '📺', kind: 'tv', color: 0x0f172a },
+      { id: 'plant', name: 'フィカス観葉植物', price: 150, cat: 'decor', emoji: '🪴', kind: 'plant', color: 0x15803d },
+      { id: 'gold', name: 'オブジェトロフィー', price: 9999, cat: 'decor', emoji: '🏆', kind: 'trophy', color: 0xd97706 }
     ];
 
     const state = (() => {
@@ -194,114 +165,223 @@
         if (s) return s;
       } catch {}
       return {
-        user: isAdmin ? 'ren' : 'ゲスト',
-        points: isAdmin ? 999999 : 500,
-        tapPower: 25,
+        user: isUbuntuAdmin ? 'ren' : 'ゲスト',
+        points: isUbuntuAdmin ? Infinity : 0,
+        infiniteCoins: isUbuntuAdmin,
         houseType: 'house',
         items: DEFAULT_ITEMS,
         inventory: ['sofa'],
         placed: {
-          house: [{ itemId: 'sofa', x: 0, z: 0, rot: 0 }],
-          mansion: [{ itemId: 'sofa', x: 0, z: 0, rot: 0 }]
+          house: [{ itemId: 'sofa', x: -0.6, z: 0.4, rot: 0 }],
+          mansion: [{ itemId: 'sofa', x: -0.6, z: 0.4, rot: 0 }]
         },
-        chat: [{ user: 'RENZOU', text: 'ようこそ！' }],
-        votes: { gaming: 1, cafe: 0 }
+        votes: { gaming: 0, cafe: 0 }
       };
     })();
 
     let currentCat = 'all';
-    const saveLocal = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const saveLocal = () => {
+      const copy = { ...state, points: Number.isFinite(state.points) ? state.points : 'INF' };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+    };
 
     async function syncFromSupabase() {
       try {
-        const { data: items } = await sb.from('renzou_items').select('*').order('created_at', { ascending: false });
-        if (items && items.length) {
+        const [{ data: items }, { data: players }] = await Promise.all([
+          sb.from('renzou_items').select('*').order('created_at', { ascending: false }),
+          sb.from('renzou_players').select('username,points,infinite_coins,inventory,placed')
+        ]);
+        if (items?.length) {
           const map = new Map(DEFAULT_ITEMS.map(i => [i.id, i]));
-          items.forEach(row => {
-            const base = map.get(row.id) || { size: [1.3, 1.1, 1.1], color: 0xa855f7 };
-            map.set(row.id, { ...base, id: row.id, name: row.name, price: Number(row.price) || 100, cat: row.cat || 'furniture', emoji: row.emoji || '📦' });
+          items.forEach(r => {
+            const base = map.get(r.id) || { kind: 'sofa', color: 0x64748b };
+            map.set(r.id, { ...base, id: r.id, name: r.name, price: Number(r.price) || 100, cat: r.cat || 'furniture', emoji: r.emoji || '📦' });
           });
           state.items = [...map.values()];
         }
-        document.getElementById('syncStatus').textContent = 'Supabase同期OK';
-        saveLocal();
-        rebuildFurniture();
+        const me = players?.find(p => p.username === state.user);
+        if (me) {
+          state.infiniteCoins = Boolean(me.infinite_coins) || isUbuntuAdmin;
+          state.points = state.infiniteCoins ? Infinity : Number(me.points) || 0;
+          if (Array.isArray(me.inventory) && me.inventory.length) state.inventory = me.inventory;
+          if (me.placed?.house && me.placed?.mansion) state.placed = me.placed;
+        }
+        document.getElementById('syncStatus').textContent = 'Supabase同期';
         renderAll();
       } catch {
-        document.getElementById('syncStatus').textContent = 'ローカル保存';
+        document.getElementById('syncStatus').textContent = 'ローカル表示';
       }
     }
 
-    // --- Three.js ---
+    // --- リアル寄りThree.js ---
     const wrap = document.getElementById('house3dWrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0f172a);
-    const camera = new THREE.PerspectiveCamera(50, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 0.1, 100);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    scene.background = new THREE.Color(0x0b111a);
+    scene.fog = new THREE.FogExp2(0x0b111a, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(46, Math.max(1, wrap.clientWidth) / Math.max(1, wrap.clientHeight), 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
     wrap.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-    const dir = new THREE.DirectionalLight(0xfff7ed, 1.2);
-    dir.position.set(6, 10, 7);
-    dir.castShadow = true;
-    scene.add(dir);
+    const hemi = new THREE.HemisphereLight(0xdbeafe, 0x3f2e21, 0.85);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
+    sun.position.set(7, 11, 6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 1;
+    sun.shadow.camera.far = 30;
+    const d = 7;
+    sun.shadow.camera.left = -d; sun.shadow.camera.right = d; sun.shadow.camera.top = d; sun.shadow.camera.bottom = -d;
+    sun.shadow.bias = -0.0005;
+    scene.add(sun);
 
     const roomGroup = new THREE.Group();
     const furnitureGroup = new THREE.Group();
     scene.add(roomGroup, furnitureGroup);
 
+    function makeWoodTexture(baseHex, grainHex) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = baseHex; g.fillRect(0, 0, 256, 256);
+      g.fillStyle = grainHex;
+      for (let y = 0; y < 256; y += 16) {
+        g.fillRect(0, y, 256, 2);
+        g.fillRect((y * 19) % 256, y, 48, 14);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
     function buildRoom(type) {
       roomGroup.clear();
       const isHouse = type === 'house';
+      const floorTex = makeWoodTexture(isHouse ? '#6b442a' : '#4b5563', isHouse ? '#52321d' : '#374151');
       const floor = new THREE.Mesh(
-        new THREE.BoxGeometry(10, 0.3, 10),
-        new THREE.MeshStandardMaterial({ color: isHouse ? 0x8b5a2b : 0xd6d3d1, roughness: 0.7 })
+        new THREE.BoxGeometry(10.4, 0.35, 10.4),
+        new THREE.MeshStandardMaterial({ map: floorTex, roughness: isHouse ? 0.58 : 0.32, metalness: isHouse ? 0.05 : 0.15 })
       );
-      floor.position.y = -0.15;
+      floor.position.y = -0.175;
       floor.receiveShadow = true;
       roomGroup.add(floor);
 
-      const wallMat = new THREE.MeshStandardMaterial({ color: isHouse ? 0xfef3c7 : 0xe2e8f0 });
-      const backWall = new THREE.Mesh(new THREE.BoxGeometry(10, 3.4, 0.25), wallMat);
-      backWall.position.set(0, 1.7, -5);
-      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.4, 10), wallMat);
-      leftWall.position.set(-5, 1.7, 0);
+      const wallMat = new THREE.MeshStandardMaterial({ color: isHouse ? 0xe7dcc8 : 0xcbd5e1, roughness: 0.85 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(10.4, 3.6, 0.25), wallMat);
+      backWall.position.set(0, 1.8, -5.05);
+      backWall.receiveShadow = true;
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.25, 3.6, 10.4), wallMat);
+      leftWall.position.set(-5.05, 1.8, 0);
+      leftWall.receiveShadow = true;
       roomGroup.add(backWall, leftWall);
+
+      // 巾木（ベースボード）
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+      const trimBack = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.18, 0.28), trimMat);
+      trimBack.position.set(0, 0.09, -4.96);
+      roomGroup.add(trimBack);
+
+      if (!isHouse) {
+        // マンションの夜景窓
+        const glass = new THREE.Mesh(
+          new THREE.BoxGeometry(5.2, 2.0, 0.12),
+          new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x0f172a, roughness: 0.1, metalness: 0.8 })
+        );
+        glass.position.set(0.6, 2.0, -4.92);
+        roomGroup.add(glass);
+      } else {
+        // 一軒家の梁
+        const beam = new THREE.Mesh(new THREE.BoxGeometry(10.3, 0.28, 0.35), new THREE.MeshStandardMaterial({ color: 0x3f2617, roughness: 0.75 }));
+        beam.position.set(0, 3.45, -4.85);
+        roomGroup.add(beam);
+      }
       rebuildFurniture();
     }
 
-    let selectedMesh = null;
+    function createFurnitureMesh(item) {
+      const grp = new THREE.Group();
+      const mat = new THREE.MeshStandardMaterial({ color: item.color || 0x475569, roughness: 0.55 });
+      const dark = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.5, roughness: 0.35 });
+
+      if (item.kind === 'bed') {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.35, 2.1), dark);
+        frame.position.y = 0.175;
+        const mattress = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.32, 1.9), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 }));
+        mattress.position.y = 0.45;
+        const pillow = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.18, 0.45), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 }));
+        pillow.position.set(0, 0.65, -0.6);
+        grp.add(frame, mattress, pillow);
+      } else if (item.kind === 'desk') {
+        const top = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.1, 0.95), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 }));
+        top.position.y = 0.82;
+        const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 0.08), dark);
+        monitor.position.set(0, 1.25, -0.2);
+        const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.06, 0.54), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        screen.position.set(0, 1.25, -0.155);
+        grp.add(top, monitor, screen);
+      } else if (item.kind === 'tv') {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.35, 0.12), dark);
+        panel.position.y = 1.3;
+        const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.22), new THREE.MeshBasicMaterial({ color: 0x1e293b }));
+        glow.position.set(0, 1.3, 0.065);
+        grp.add(panel, glow);
+      } else if (item.kind === 'plant') {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.25, 0.55, 16), new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.7 }));
+        pot.position.y = 0.275;
+        const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 1), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 }));
+        leaves.position.y = 0.95;
+        grp.add(pot, leaves);
+      } else if (item.kind === 'trophy') {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.42, 0.35, 16), dark);
+        base.position.y = 0.175;
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.18, 0.85, 20), new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.88, roughness: 0.2 }));
+        cup.position.y = 0.78;
+        grp.add(base, cup);
+      } else {
+        const seat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 1.0), mat);
+        seat.position.y = 0.32;
+        const back = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.65, 0.24), mat);
+        back.position.set(0, 0.78, -0.38);
+        grp.add(seat, back);
+      }
+
+      grp.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      return grp;
+    }
+
+    let selectedGroup = null;
     function rebuildFurniture() {
       furnitureGroup.clear();
-      selectedMesh = null;
-      const list = (state.placed && state.placed[state.houseType]) || [];
+      selectedGroup = null;
+      const list = state.placed?.[state.houseType] || [];
       list.forEach((p, idx) => {
         const item = state.items.find(i => i.id === p.itemId) || DEFAULT_ITEMS[0];
-        const [w, h, d] = item.size || [1.2, 1, 1];
-        const mesh = new THREE.Mesh(
-          new THREE.BoxGeometry(w, h, d),
-          new THREE.MeshStandardMaterial({ color: item.color || 0x60a5fa, roughness: 0.45 })
-        );
-        mesh.position.set(p.x, h / 2, p.z);
-        mesh.rotation.y = p.rot || 0;
-        mesh.castShadow = true;
-        mesh.userData = { index: idx };
-        furnitureGroup.add(mesh);
+        const grp = createFurnitureMesh(item);
+        grp.position.set(p.x, 0, p.z);
+        grp.rotation.y = p.rot || 0;
+        grp.userData = { index: idx };
+        furnitureGroup.add(grp);
       });
     }
 
-    let camAngle = 0.7, camDist = 11.5, camHeight = 7.2;
+    let camAngle = 0.68, camDist = 11.8, camHeight = 7.4;
     const updateCamera = () => {
       camera.position.set(Math.sin(camAngle) * camDist, camHeight, Math.cos(camAngle) * camDist);
-      camera.lookAt(0, 0.8, 0);
+      camera.lookAt(0, 0.9, 0);
     };
     updateCamera();
 
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let draggingMesh = null, orbiting = false, lastX = 0, lastY = 0;
+    let draggingGroup = null, orbiting = false, lastX = 0, lastY = 0;
 
     renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
     renderer.domElement.addEventListener('pointerdown', (e) => {
@@ -309,10 +389,12 @@
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-      const hits = raycaster.intersectObjects(furnitureGroup.children, false);
+      const hits = raycaster.intersectObjects(furnitureGroup.children, true);
       if (e.button === 0 && hits.length) {
-        draggingMesh = hits[0].object;
-        selectedMesh = draggingMesh;
+        let obj = hits[0].object;
+        while (obj.parent && obj.parent !== furnitureGroup) obj = obj.parent;
+        draggingGroup = obj;
+        selectedGroup = obj;
       } else {
         orbiting = true;
       }
@@ -321,27 +403,26 @@
     window.addEventListener('pointermove', (e) => {
       const dx = e.clientX - lastX, dy = e.clientY - lastY;
       lastX = e.clientX; lastY = e.clientY;
-      if (draggingMesh) {
-        const p = state.placed[state.houseType][draggingMesh.userData.index];
-        p.x = Math.max(-4, Math.min(4, p.x + dx * 0.03));
-        p.z = Math.max(-4, Math.min(4, p.z + dy * 0.03));
-        draggingMesh.position.x = p.x;
-        draggingMesh.position.z = p.z;
+      if (draggingGroup) {
+        const p = state.placed[state.houseType][draggingGroup.userData.index];
+        p.x = Math.max(-4.1, Math.min(4.1, p.x + dx * 0.025));
+        p.z = Math.max(-4.1, Math.min(4.1, p.z + dy * 0.025));
+        draggingGroup.position.set(p.x, 0, p.z);
       } else if (orbiting) {
-        camAngle -= dx * 0.01;
-        camHeight = Math.max(2.5, Math.min(12, camHeight + dy * 0.04));
+        camAngle -= dx * 0.008;
+        camHeight = Math.max(2.6, Math.min(12, camHeight + dy * 0.035));
         updateCamera();
       }
     });
     window.addEventListener('pointerup', () => {
-      if (draggingMesh) saveLocal();
-      draggingMesh = null; orbiting = false;
+      if (draggingGroup) saveLocal();
+      draggingGroup = null; orbiting = false;
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() === 'r' && selectedMesh) {
-        const p = state.placed[state.houseType][selectedMesh.userData.index];
+      if (e.key.toLowerCase() === 'r' && selectedGroup) {
+        const p = state.placed[state.houseType][selectedGroup.userData.index];
         p.rot = (p.rot || 0) + Math.PI / 2;
-        selectedMesh.rotation.y = p.rot;
+        selectedGroup.rotation.y = p.rot;
         saveLocal();
       }
     });
@@ -352,22 +433,6 @@
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     });
     (function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); })();
-
-    // --- 絵キャンバス ---
-    const canvas = document.getElementById('drawCanvas');
-    const ctx = canvas.getContext('2d');
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 4;
-    let penColor = '#111827', drawing = false;
-    const getPos = (e) => {
-      const r = canvas.getBoundingClientRect();
-      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
-    };
-    canvas.addEventListener('pointerdown', (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
-    canvas.addEventListener('pointermove', (e) => { if (!drawing) return; const p = getPos(e); ctx.strokeStyle = penColor; ctx.lineTo(p.x, p.y); ctx.stroke(); });
-    window.addEventListener('pointerup', () => drawing = false);
-    document.querySelectorAll('[data-color]').forEach(b => b.onclick = () => penColor = b.dataset.color);
-    document.getElementById('clearCanvasBtn').onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // --- タイマー ---
     let timerSec = 180, timerId = null;
@@ -382,10 +447,8 @@
       renderTimer();
     });
     document.getElementById('timerToggleBtn').onclick = () => {
-      if (timerId) {
-        clearInterval(timerId); timerId = null;
-        document.getElementById('timerToggleBtn').textContent = '開始';
-      } else {
+      if (timerId) { clearInterval(timerId); timerId = null; document.getElementById('timerToggleBtn').textContent = '開始'; }
+      else {
         document.getElementById('timerToggleBtn').textContent = '停止';
         timerId = setInterval(() => {
           if (timerSec > 0) { timerSec--; renderTimer(); }
@@ -394,49 +457,42 @@
       }
     };
 
-    // --- UI描画 ---
+    // --- UI ---
     function renderAll() {
       document.getElementById('userLabel').textContent = state.user;
-      document.getElementById('pointsLabel').textContent = isAdmin ? '∞' : state.points.toLocaleString();
-      document.getElementById('tapPowerLabel').textContent = state.tapPower;
-      document.getElementById('upgradeTapBtn').textContent = `タップ強化 (${state.tapPower * 4}pt)`;
+      const isInf = state.infiniteCoins || isUbuntuAdmin || !Number.isFinite(state.points);
+      document.getElementById('pointsLabel').textContent = isInf ? '∞' : Number(state.points).toLocaleString();
+      document.getElementById('openSellerBtn').classList.toggle('hidden', !isUbuntuAdmin);
+
+      const tapBtn = document.getElementById('tapBtn');
+      tapBtn.disabled = !isUbuntuAdmin;
+      tapBtn.textContent = isUbuntuAdmin ? 'Ubuntu管理：コイン付与テスト (+100)' : 'タップ（Ubuntu側で有効化）';
 
       const filtered = state.items.filter(i => currentCat === 'all' || i.cat === currentCat);
-      document.getElementById('shopGrid').innerHTML = filtered.map(item => {
-        const owned = state.inventory.includes(item.id);
-        return `<div class="card">
+      document.getElementById('shopGrid').innerHTML = filtered.map(item => `
+        <div class="card">
           <div class="thumb">${item.emoji}</div>
-          <div style="font-weight:800">${item.name}</div>
+          <div style="font-weight:700">${item.name}</div>
           <div class="price">${item.price.toLocaleString()} pt</div>
-          <button class="btn primary" data-buy="${item.id}">${owned ? 'もう1つ買う' : '購入する'}</button>
-        </div>`;
-      }).join('');
+          <button class="btn primary" data-buy="${item.id}">購入して配置</button>
+        </div>
+      `).join('');
 
       document.getElementById('inventoryList').innerHTML = state.inventory.map(id => {
         const item = state.items.find(i => i.id === id);
-        return item ? `<button class="btn" data-place="${item.id}" type="button">${item.emoji} ${item.name} を置く</button>` : '';
+        return item ? `<button class="btn" data-place="${item.id}" type="button">${item.emoji} ${item.name}</button>` : '';
       }).join('');
 
-      document.getElementById('chatLog').innerHTML = (state.chat || []).slice(-30).map(m =>
-        `<div class="chat-msg"><b>${m.user}:</b> ${m.text}</div>`
-      ).join('');
-      const logEl = document.getElementById('chatLog');
-      logEl.scrollTop = logEl.scrollHeight;
-
-      document.getElementById('voteGaming').textContent = (state.votes && state.votes.gaming) || 0;
-      document.getElementById('voteCafe').textContent = (state.votes && state.votes.cafe) || 0;
-
+      document.getElementById('voteGaming').textContent = state.votes?.gaming || 0;
+      document.getElementById('voteCafe').textContent = state.votes?.cafe || 0;
       document.getElementById('houseModeBtn').classList.toggle('active', state.houseType === 'house');
       document.getElementById('mansionModeBtn').classList.toggle('active', state.houseType === 'mansion');
       saveLocal();
     }
 
-    document.getElementById('tapBtn').onclick = () => { state.points += state.tapPower; renderAll(); };
-    document.getElementById('upgradeTapBtn').onclick = () => {
-      const cost = state.tapPower * 4;
-      if (!isAdmin && state.points < cost) return alert('ポイントが足りないよ！');
-      if (!isAdmin) state.points -= cost;
-      state.tapPower += 25;
+    document.getElementById('tapBtn').onclick = () => {
+      if (!isUbuntuAdmin) return;
+      state.points = Number.isFinite(state.points) ? state.points + 100 : Infinity;
       renderAll();
     };
     document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
@@ -450,8 +506,9 @@
       if (!btn) return;
       const item = state.items.find(i => i.id === btn.dataset.buy);
       if (!item) return;
-      if (!isAdmin && state.points < item.price) return alert('ポイントが足りないよ！');
-      if (!isAdmin) state.points -= item.price;
+      const isInf = state.infiniteCoins || isUbuntuAdmin || !Number.isFinite(state.points);
+      if (!isInf && state.points < item.price) return alert('ポイントが足りません（Ubuntu管理側から付与してください）');
+      if (!isInf) state.points -= item.price;
       if (!state.inventory.includes(item.id)) state.inventory.push(item.id);
       state.placed[state.houseType].push({ itemId: item.id, x: 0, z: 0, rot: 0 });
       rebuildFurniture();
@@ -465,34 +522,20 @@
       saveLocal();
     };
     document.getElementById('removeSelectedBtn').onclick = () => {
-      if (!selectedMesh) return;
-      state.placed[state.houseType].splice(selectedMesh.userData.index, 1);
+      if (!selectedGroup) return;
+      state.placed[state.houseType].splice(selectedGroup.userData.index, 1);
       rebuildFurniture();
       saveLocal();
     };
     document.getElementById('houseModeBtn').onclick = () => { state.houseType = 'house'; buildRoom('house'); renderAll(); };
     document.getElementById('mansionModeBtn').onclick = () => { state.houseType = 'mansion'; buildRoom('mansion'); renderAll(); };
-    document.getElementById('resetCamBtn').onclick = () => { camAngle = 0.7; camDist = 11.5; camHeight = 7.2; updateCamera(); };
+    document.getElementById('resetCamBtn').onclick = () => { camAngle = 0.68; camDist = 11.8; camHeight = 7.4; updateCamera(); };
     document.getElementById('switchUserBtn').onclick = () => {
-      const n = prompt('ユーザー名を入力', state.user);
-      if (n && n.trim()) { state.user = n.trim(); renderAll(); }
+      const n = prompt('ユーザー名', state.user);
+      if (n?.trim()) { state.user = n.trim(); syncFromSupabase(); renderAll(); }
     };
-
-    document.getElementById('chatSendBtn').onclick = () => {
-      const inp = document.getElementById('chatInp');
-      const text = inp.value.trim();
-      if (!text) return;
-      state.chat = state.chat || [];
-      state.chat.push({ user: state.user, text });
-      inp.value = '';
-      renderAll();
-    };
-    document.getElementById('chatInp').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') document.getElementById('chatSendBtn').click();
-    });
     document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => {
       const k = b.dataset.vote;
-      state.votes = state.votes || { gaming: 0, cafe: 0 };
       state.votes[k] = (state.votes[k] || 0) + 1;
       renderAll();
     });
@@ -501,19 +544,18 @@
     document.getElementById('openSellerBtn').onclick = () => modal.classList.remove('hidden');
     document.getElementById('closeSellerBtn').onclick = () => modal.classList.add('hidden');
     document.getElementById('addItemBtn').onclick = async () => {
+      if (!isUbuntuAdmin) return;
       const name = document.getElementById('itemNameInp').value.trim();
       const price = Math.max(1, Number(document.getElementById('itemPriceInp').value) || 100);
       const cat = document.getElementById('itemCatSel').value;
       const emoji = document.getElementById('itemEmojiInp').value.trim() || '📦';
       if (!name) return;
-      const newItem = { id: 'custom_' + Date.now(), name, price, cat, emoji, seller: state.user, size: [1.3, 1.1, 1.1], color: 0xa855f7 };
+      const newItem = { id: 'custom_' + Date.now(), name, price, cat, emoji, kind: 'sofa', color: 0x6366f1 };
       state.items.unshift(newItem);
       modal.classList.add('hidden');
       document.getElementById('itemNameInp').value = '';
       renderAll();
-      try {
-        await sb.from('renzou_items').upsert({ id: newItem.id, name, price, cat, emoji, seller: state.user });
-      } catch {}
+      try { await sb.from('renzou_items').upsert({ id: newItem.id, name, price, cat, emoji, seller: state.user }); } catch {}
     };
 
     buildRoom(state.houseType);
